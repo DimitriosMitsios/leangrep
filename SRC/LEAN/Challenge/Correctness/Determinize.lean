@@ -19,7 +19,7 @@ open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.SparseSet (members)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- In the lazy DFA's epsilon-closure reasoning, a chain of epsilon steps that avoids the set of states `S` never starts in `S`: if such a chain leads from state `a` to state `c`, then `a` is not in `S`. -/
 theorem _root_.Leangrep.RegexAutomata.Nfa.Thompson.NFA.EpsReachL.not_src {nfa : NFA} {lookHave : LookSet} {S : StateID → Prop}
     {a c : StateID} (h : NFA.EpsReachL nfa lookHave S a c) : ¬ S a := sorry
 end Determinize
@@ -38,7 +38,7 @@ open Leangrep.RegexAutomata (StateID PatternID )
 open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Two encoded DFA states that agree (same size, same flag byte 0, same bytes from position 9 on) have the same "previous byte was a word byte" flag. -/
 theorem Agree.isFromWord {r1 r2 : ByteArray} (h : Agree r1 r2) : ReprSlice.isFromWord r1 = ReprSlice.isFromWord r2 := sorry
 end Determinize
 end Util
@@ -56,7 +56,7 @@ open Leangrep.RegexAutomata (StateID PatternID )
 open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Two encoded DFA states that agree (same size, same flag byte 0, same bytes from position 9 on) have the same "previous byte was half of a CRLF" flag. -/
 theorem Agree.isHalfCrlf {r1 r2 : ByteArray} (h : Agree r1 r2) : ReprSlice.isHalfCrlf r1 = ReprSlice.isHalfCrlf r2 := sorry
 end Determinize
 end Util
@@ -74,7 +74,7 @@ open Leangrep.RegexAutomata (StateID PatternID )
 open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- The agreement relation between two encoded DFA states (same size, same flag byte 0, same bytes from position 9 on) is symmetric. -/
 theorem Agree.symm {r1 r2 : ByteArray} (h : Agree r1 r2) : Agree r2 r1 := sorry
 end Determinize
 end Util
@@ -93,7 +93,7 @@ open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.SparseSet (members)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- The loop invariant of the lazy DFA's epsilon-closure computation depends only on which states are pending, not on their order or repetition: if it holds for the pending list `P`, it holds for any list `P'` with the same members. -/
 theorem ClosureInvL.congr {nfa : NFA} {lookHave : LookSet} {cap : Nat} {V0 : List StateID}
     {sid : StateID} {ns : SparseSet} {P P' : List StateID}
     (h : ClosureInvL nfa lookHave cap V0 sid ns P) (hPP : ∀ p, p ∈ P ↔ p ∈ P') :
@@ -115,7 +115,7 @@ open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.Look (LookMatcher)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- An encoded DFA state header of at least 9 bytes is related to itself by `Hdr` (the relation saying a later header keeps bytes 1 to 8 and flag bits 4 and 8 of an earlier one and is not shorter). -/
 theorem Hdr.refl (r : ByteArray) (h : 9 ≤ r.size) : Hdr r r := sorry
 end Determinize
 end Util
@@ -134,7 +134,7 @@ open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.SparseSet (members)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Popping the epsilon-closure stack removes exactly the last element of its array of NFA states. -/
 theorem Stack.pop_items (s : Stack) : s.pop.items = s.items.pop := sorry
 end Determinize
 end Util
@@ -152,7 +152,7 @@ open Leangrep.RegexAutomata (StateID PatternID )
 open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- The starting-builder invariant `ZInv` of the DFA state builder can be restated with an equal look-around set: if it holds for `lh` and `lh = lh'`, it holds for `lh'`. -/
 theorem ZInv_cast {b : StateBuilderMatches} {lh lh' : LookSet} (e : lh = lh') (h : ZInv b lh) : ZInv b lh' := sorry
 end Determinize
 end Util
@@ -170,7 +170,7 @@ open Leangrep.RegexAutomata (StateID PatternID )
 open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- If the NFA has at most `StateID.LIMIT` states, the set is well formed for it, and the builder is closed with no previous NFA state and nothing in its look-need set, `addNfaStates` gives a well-formed DFA state whose NFA states are the set's non-capture states in order, with the builder's match, word and CRLF flags and match pattern IDs; its look-have set is the builder's, or empty when its look-need set is empty. -/
 theorem addNfaStates_spec (nfa : NFA) (set : SparseSet) (b : StateBuilderNFA)
     (hsz : nfa.states.size ≤ StateID.LIMIT) (hset : set.Wf nfa.states.size)
     (hb : b.Closed) (hprev : b.prevNfaStateId = StateID.ZERO) (hneed : b.lookNeed = LookSet.empty) :
@@ -201,7 +201,7 @@ open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.Start (Start )
 open Leangrep.RegexSyntax.Hir (Look)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Clearing the default (empty) sparse set of NFA states gives the default sparse set back. -/
 theorem clear_default : (default : SparseSet).clear = default := sorry
 end Determinize
 end Util
@@ -221,7 +221,7 @@ open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.Start (Start )
 open Leangrep.RegexSyntax.Hir (Look)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- The default sparse set of NFA states is empty. -/
 theorem isEmpty_default : (default : SparseSet).isEmpty = true := sorry
 end Determinize
 end Util
@@ -239,7 +239,7 @@ open Leangrep.RegexAutomata (StateID PatternID )
 open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Appending a 32-bit number (four bytes) to a non-empty encoded DFA state does not change its match flag. -/
 theorem isMatch_writeU32 (r : ByteArray) (n : UInt32) (h : 0 < r.size) :
     ReprSlice.isMatch (writeU32 r n) = ReprSlice.isMatch r := sorry
 end Determinize
@@ -259,7 +259,7 @@ open Leangrep.RegexSyntax.Hir (LookSet)
 open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.Start (Start )
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Setting the look-behind facts that a start configuration makes true (`setLookbehindFromStart`) keeps a well-formed DFA state builder well formed (a header of at least 9 bytes and a correctly sized pattern-ID area). -/
 theorem setLookbehindFromStart_wf (nfa : NFA) (start : Start) (b : StateBuilderMatches) (h : b.Wf) :
     (setLookbehindFromStart nfa start b).Wf := sorry
 end Determinize
@@ -280,7 +280,7 @@ open Leangrep.RegexAutomata.Nfa.Thompson (NFA)
 open Leangrep.RegexAutomata.Util (SparseSet )
 open Leangrep.RegexAutomata.Util.Start (Start )
 open Leangrep.RegexSyntax.Hir (Look)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Bit `k` of a 32-bit number is 0 whenever `k` is 32 or more. -/
 theorem tb_big (x : UInt32) (k : Nat) (hk : 32 ≤ k) : tb x k = false := sorry
 end Determinize
 end Util

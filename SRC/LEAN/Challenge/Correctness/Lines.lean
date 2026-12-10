@@ -6,7 +6,7 @@ section
 namespace Leangrep
 namespace Searcher
 -- (open dropped: names nothing in the Challenge)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Stepping through the lines of a byte range (ending within the text, text size within the address range) returns nothing exactly when the range is used up; otherwise it returns the non-empty line starting at the current position, ending after the next line terminator or at the range end, and moves the position to the line's end. -/
 theorem LineStep.next_spec (st : LineStep) (bytes : ByteArray) (h : st.end ≤ bytes.size)
     (hsz : bytes.size < USize.size) :
     (st.next bytes = none ↔ st.end ≤ st.pos) ∧

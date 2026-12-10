@@ -13,7 +13,7 @@ open Leangrep.RegexSyntax Leangrep.RegexSyntax.Hir
 open Leangrep.RegexAutomata.Util.Look (LookMatcher)
 section
 open Compiler Compiler.Utf8Compiler
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Opening a new branch with `addSuffix` in the UTF-8 compiler leaves its cache of compiled nodes (`compiled`) unchanged. -/
 theorem Utf8Compiler.addSuffix_compiled (u : Utf8Compiler) (r : Subarray Utf8.Utf8Range) :
     (u.addSuffix r).compiled = u.compiled := sorry
 end
@@ -33,7 +33,7 @@ open Leangrep.RegexSyntax Leangrep.RegexSyntax.Hir
 open Leangrep.RegexAutomata.Util.Look (LookMatcher)
 section
 open Compiler Compiler.Utf8Compiler
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Opening a new branch with `addSuffix` in the UTF-8 compiler leaves its target state (where every sequence ends) unchanged. -/
 theorem Utf8Compiler.addSuffix_target (u : Utf8Compiler) (r : Subarray Utf8.Utf8Range) :
     (u.addSuffix r).target = u.target := sorry
 end
@@ -53,7 +53,7 @@ open Leangrep.RegexSyntax Leangrep.RegexSyntax.Hir
 open Leangrep.RegexAutomata.Util.Look (LookMatcher)
 section
 open Compiler Compiler.Utf8Compiler
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- `topLastFreeze n` only points the last transition of the top uncompiled node of the UTF-8 compiler to state `n`; the rest of the uncompiled stack is unchanged. -/
 theorem Utf8Compiler.topLastFreeze_uncompiled (u : Utf8Compiler) (n : StateID) :
     (u.topLastFreeze n).uncompiled = u.uncompiled.modify (u.uncompiled.size - 1) (·.setLastTransition n) := sorry
 end

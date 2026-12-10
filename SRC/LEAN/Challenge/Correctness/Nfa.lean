@@ -7,7 +7,7 @@ section
 namespace Leangrep
 namespace RegexAutomata
 namespace Input
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- If a regex search input is well formed (its span ends by the haystack's logical end, which is within the haystack, the span starts at or after the haystack start, and the size fits the address range), then the input the search actually runs on (`toEnd`) is well formed on its own haystack, with no end cut below its size. -/
 theorem Valid.toEnd {i : Input} (h : i.Valid) : i.toEnd.ValidH := sorry
 end Input
 end RegexAutomata
@@ -19,7 +19,7 @@ section
 namespace Leangrep
 namespace RegexAutomata
 namespace Input
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Preparing a regex search input with `toEnd` (cutting the haystack at its logical end) keeps its "stop at the earliest match" setting. -/
 theorem toEnd_earliest (i : Input) : i.toEnd.earliest = i.earliest := sorry
 end Input
 end RegexAutomata
@@ -31,7 +31,7 @@ section
 namespace Leangrep
 namespace RegexAutomata
 namespace Input
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Preparing a regex search input with `toEnd` (cutting the haystack at its logical end) keeps its haystack start position. -/
 theorem toEnd_haystackStart (i : Input) : i.toEnd.haystackStart = i.haystackStart := sorry
 end Input
 end RegexAutomata
@@ -43,7 +43,7 @@ section
 namespace Leangrep
 namespace RegexAutomata
 namespace Input
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Preparing a regex search input with `toEnd` (cutting the haystack at its logical end) keeps the span being searched. -/
 theorem toEnd_span (i : Input) : i.toEnd.span = i.span := sorry
 end Input
 end RegexAutomata

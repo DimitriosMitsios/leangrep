@@ -10,7 +10,7 @@ namespace Hir
 namespace Dec
 -- (open dropped: names nothing in the Challenge)
 -- (open dropped: names nothing in the Challenge)
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- For every number `n`, `lead n` (the payload bits that a UTF-8 leading byte contributes) is less than 32. -/
 theorem lead_lt (n : Nat) : lead n < 32 := sorry
 end Dec
 end Hir

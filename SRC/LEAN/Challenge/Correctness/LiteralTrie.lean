@@ -9,7 +9,7 @@ namespace Nfa
 namespace Thompson
 namespace LiteralTrie
 section
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- Inserting a child transition into the literal trie (`insertChild`) does not change whether the trie adds literals back to front (its `rev` flag). -/
 theorem ic_rev (t : LiteralTrie) (p i : Nat) (x : Transition) : (t.insertChild p i x).rev = t.rev := sorry
 end
 end LiteralTrie

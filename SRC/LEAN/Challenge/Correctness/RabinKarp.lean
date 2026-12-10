@@ -7,7 +7,7 @@ namespace Leangrep
 namespace AhoCorasick
 namespace Packed
 open RabinKarp
-/-- TODO: say in plain English what this theorem guarantees (the certificate shows it). -/
+/-- `offsetGroups patterns k`, which groups the needle indices by their byte at offset `k`, equals `groupsOf patterns k` applied to all the needles (a restatement used by the proofs). -/
 theorem offsetGroups_eq (patterns : Array ByteArray) (k : Nat) :
     offsetGroups patterns k = groupsOf patterns k patterns.size := sorry
 end Packed
